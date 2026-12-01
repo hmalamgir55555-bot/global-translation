@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Translation & Consultation | Govt. Approval No. 035515</title>
+    <!-- Google Fonts for Bangla & English -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-green: #0b532c;
+            --dark-green: #06381d;
+            --accent-red: #c81e2b;
+            --gold: #d4af37;
+            --light-bg: #f4f7f5;
+            --white: #ffffff;
+            --text-dark: #1f2937;
+            --text-muted: #4b5563;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--dark-green);
+            color: var(--white);
+            padding: 8px 5%;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .top-bar a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        /* Header / Navbar */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--primary-green);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            border: 2px solid var(--accent-red);
+        }
+
+        .logo-text h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;
+            color: var(--primary-green);
+            line-height: 1.1;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text span {
+            color: var(--accent-red);
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-green);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(11, 83, 44, 0.94), rgba(6, 56, 29, 0.92)), url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1350&q=80') center/cover;
+            color: var(--white);
+            padding: 70px 5%;
+            text-align: center;
+        }
+
+        .govt-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid var(--gold);
+            color: #ffd700;
+            padding: 5px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 750px;
+            margin: 0 auto 25px;
+            color: #e5e7eb;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 26px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: var(--white);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebe57;
+            transform: translateY(-2px);
+        }
+
+        .btn-red {
+            background-color: var(--accent-red);
+            color: var(--white);
+        }
+
+        .btn-red:hover {
+            background-color: #a61722;
+            transform: translateY(-2px);
+        }
+
+        /* Features Strip */
+        .features-strip {
+            background: var(--white);
+            padding: 25px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+            max-width: 1150px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .feature-item i {
+            font-size: 28px;
+            color: var(--primary-green);
+        }
+
+        .feature-item h4 {
+            font-size: 16px;
+            color: var(--text-dark);
+        }
+
+        .feature-item p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Section Common */
+        section {
+            padding: 65px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            color: var(--primary-green);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background: var(--accent-red);
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            margin-top: 8px;
+            font-size: 16px;
+        }
+
+        /* Services Grid */
+        .bg-light {
+            background-color: var(--light-bg);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-green);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-top-color: var(--accent-red);
+        }
+
+        .service-icon {
+            width: 55px;
+            height: 55px;
+            background: #e8f5e9;
+            color: var(--primary-green);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .service-card ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .service-card ul li {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .service-card ul li i {
+            color: var(--primary-green);
+            margin-top: 5px;
+            font-size: 13px;
+        }
+
+        /* Languages Banner */
+        .languages-box {
+            background: var(--primary-green);
+            color: var(--white);
+            border-radius: 12px;
+            padding: 35px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .lang-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .lang-tag {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* Ziyarah Visa Checklist */
+        .checklist-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .checklist-card {
+            background: var(--white);
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+        }
+
+        .checklist-header {
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 14px 20px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .checklist-body {
+            padding: 20px;
+        }
+
+        .checklist-body ul {
+            list-style: none;
+        }
+
+        .checklist-body ul li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        .checklist-body ul li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-body ul li i {
+            color: var(--accent-red);
+        }
+
+        /* Countries */
+        .countries-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .country-badge {
+            background: var(--white);
+            border: 1px solid #d1d5db;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--primary-green);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        /* Contact & Inquiry Form */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .contact-info-box {
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 35px;
+            border-radius: 12px;
+        }
+
+        .contact-info-box h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-item i {
+            font-size: 20px;
+            color: var(--gold);
+            margin-top: 4px;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-green);
+            color: #d1d5db;
+            text-align: center;
+            padding: 25px 5%;
+            font-size: 14px;
+        }
+
+        footer strong {
+            color: var(--white);
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-wa {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25D366;
+            color: white;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            z-index: 999;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            nav ul.active {
+                display: flex;
+            }
+            .hero h2 {
+                font-size: 26px;
+            }
+            .top-bar {
+                justify-content: center;
+                text-align: center;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Contact Bar -->
+    <div class="top-bar">
+        <div><i class="fas fa-certificate"></i> Govt. Approval No. 035515 | আপনার বিশ্বাস, আমাদের দায়িত্ব</div>
+        <div>
+            <a href="tel:01842179027"><i class="fas fa-phone-alt"></i> 01842-179027</a>
+            <a href="mailto:globaltranslation2026@gmail.com"><i class="fas fa-envelope"></i> globaltranslation2026@gmail.com</a>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fas fa-globe"></i></div>
+            <div class="logo-text">
+                <h1>GL<span>O</span>BAL</h1>
+                <p>Translation & Consultation</p>
+            </div>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+        <nav>
+            <ul id="nav-menu">
+                <li><a href="#home">হোম</a></li>
+                <li><a href="#services">আমাদের সেবাসমূহ</a></li>
+                <li><a href="#ziyarah">সৌদি জিয়ারাহ ভিসা</a></li>
+                <li><a href="#noc">NOC সেবা</a></li>
+                <li><a href="#contact">যোগাযোগ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="govt-badge">সরকারি অনুমোদিত প্রতিষ্ঠান • Govt. Approval No. 035515</div>
+        <h2>“ভাষা নয়, আমরা গড়ি বিশ্বস্ততার সেতুবন্ধন”</h2>
+        <p>দেশি-বিদেশি সকল ধরনের ডকুমেন্ট অনুবাদ, নোটারি, অ্যাটেস্টেশন, NOC এবং সৌদি জিয়ারাহ ও ফ্যামিলি ভিসা ফাইল প্রসেসিং এখন এক জায়গায়!</p>
+        <div class="hero-btns">
+            <a href="https://wa.me/8801842179027?text=আসসালামু%20আলাইকুম,%20আমি%20ডকুমেন্ট%20অনুবাদ/প্রসেসিং%20সম্পর্কে%20জানতে%20চাই।" target="_blank" class="btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> WhatsApp-এ মেসেজ দিন
+            </a>
+            <a href="#services" class="btn btn-red">
+                <i class="fas fa-list-check"></i> সেবাসমূহ দেখুন
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Strip -->
+    <div class="features-strip">
+        <div class="feature-item">
+            <i class="fas fa-bolt"></i>
+            <div>
+                <h4>দ্রুত ও নির্ভুল সেবা</h4>
+                <p>সময়মতো ডেলিভারি নিশ্চিতকরণ</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-shield-alt"></i>
+            <div>
+                <h4>শতভাগ গোপনীয়তা</h4>
+                <p>আপনার ডকুমেন্ট সম্পূর্ণ নিরাপদ</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-user-tie"></i>
+            <div>
+                <h4>অভিজ্ঞ অনুবাদক টিম</h4>
+                <p>দক্ষ ও পেশাদার সাপোর্ট</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-tags"></i>
+            <div>
+                <h4>সাশ্রয়ী মূল্য</h4>
+                <p>সঠিক অনুবাদে বিশ্বস্ত সম্পর্ক</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="bg-light">
+        <div class="section-title">
+            <h2>আমাদের প্রধান সেবাসমূহ</h2>
+            <p>সঠিক অনুবাদ ও ডকুমেন্ট প্রসেসিংয়ে আপনার বিশ্বস্ত সঙ্গী</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-language"></i></div>
+                <h3>সকল ভাষায় ডকুমেন্ট অনুবাদ</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> বাংলা ⇄ ইংরেজি ⇄ আরবি অনুবাদ</li>
+                    <li><i class="fas fa-check-circle"></i> নিকাহনামা / কাবিননামা ও ম্যারেজ সার্টিফিকেট</li>
+                    <li><i class="fas fa-check-circle"></i> জন্ম নিবন্ধন, NID, সার্টিফিকেট ও মার্কশিট</li>
+                    <li><i class="fas fa-check-circle"></i> অফিসিয়াল, একাডেমিক ও ব্যাংক ডকুমেন্ট</li>
+                </ul>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-stamp"></i></div>
+                <h3>নোটারি, অ্যাটেস্টেশন ও হলফনামা</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> নোটারি পাবলিক সত্যায়ন সেবা</li>
+                    <li><i class="fas fa-check-circle"></i> মিনিস্ট্রি (পররাষ্ট্র ও শিক্ষা মন্ত্রণালয়) অ্যাটেস্টেশন</li>
+                    <li><i class="fas fa-check-circle"></i> দূতাবাস (Embassy) অ্যাটেস্টেশন সাপোর্ট</li>
+                    <li><i class="fas fa-check-circle"></i> এফিডেভিট, হলফনামা ও পাওয়ার অব অ্যাটর্নি (POA)</li>
+                </ul>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-passport"></i></div>
+                <h3>ভিসা ও ফ্যামিলি ফাইল প্রসেসিং</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> সৌদি জিয়ারাহ (ফ্যামিলি ভিজিট) ফাইল প্রস্তুতি</li>
+                    <li><i class="fas fa-check-circle"></i> মিডল ইস্ট ফ্যামিলি ভিসা ডকুমেন্ট প্রসেসিং</li>
+                    <li><i class="fas fa-check-circle"></i> স্টুডেন্ট ভিসা ফাইল প্রসেসিং ও কনসালটেশন</li>
+                    <li><i class="fas fa-check-circle"></i> Asset Valuation ও কোম্পানি ফাইল প্রস্তুতি</li>
+                </ul>
+            </div>
+
+            <!-- Service 4: NOC -->
+            <div class="service-card" id="noc">
+                <div class="service-icon"><i class="fas fa-file-signature"></i></div>
+                <h3>NOC (No Objection Certificate)</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> English NOC Draft & প্রফেশনাল টাইপসেট</li>
+                    <li><i class="fas fa-check-circle"></i> Travel NOC ও Family Travel পারমিশন</li>
+                    <li><i class="fas fa-check-circle"></i> Company NOC ও চাকরি সংক্রান্ত এনওসি</li>
+                    <li><i class="fas fa-check-circle"></i> Sponsor / Guardian NOC (প্রিন্ট ও সফট কপি)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Languages Box -->
+        <div class="languages-box" style="margin-top: 45px;">
+            <h3>আমরা যেকোনো ভাষায় অনুবাদ করে থাকি (We Translate in Any Language)</h3>
+            <div class="lang-tags">
+                <span class="lang-tag">বাংলা (Bengali)</span>
+                <span class="lang-tag">English (ইংরেজি)</span>
+                <span class="lang-tag">العربية (Arabic)</span>
+                <span class="lang-tag">Français (French)</span>
+                <span class="lang-tag">Deutsch (German)</span>
+                <span class="lang-tag">Español (Spanish)</span>
+                <span class="lang-tag">Italiano (Italian)</span>
+                <span class="lang-tag">中文 (Chinese)</span>
+                <span class="lang-tag">日本語 (Japanese)</span>
+                <span class="lang-tag">한국어 (Korean)</span>
+                <span class="lang-tag">এবং আরও অনেক ভাষা...</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Saudi Ziyarah Visa Checklist -->
+    <section id="ziyarah">
+        <div class="section-title">
+            <h2>সৌদি জিয়ারাহ (ফ্যামিলি) ভিসা — যা যা লাগবে</h2>
+            <p>সৌদি আরবসহ মিডল ইস্টের সকল দেশে পরিবার (স্ত্রী, সন্তান, বাবা-মা) নেওয়ার সম্পূর্ণ ফাইল প্রস্তুতি সেবা</p>
+        </div>
+
+        <div class="checklist-container">
+            <!-- Box 1 -->
+            <div class="checklist-card">
+                <div class="checklist-header"><i class="fas fa-user-check"></i> ১. যার নিকট যাবে তার ডকুমেন্ট:</div>
+                <div class="checklist-body">
+                    <ul>
+                        <li><i class="fas fa-check"></i> ভ্যালিড পাসপোর্ট কপি</li>
+                        <li><i class="fas fa-check"></i> ডিজিটাল আকামা (Iqama) কপি</li>
+                        <li><i class="fas fa-check"></i> সচল মোবাইল নাম্বার</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Box 2 -->
+            <div class="checklist-card">
+                <div class="checklist-header"><i class="fas fa-user-friends"></i> ২. যে যাবে (স্ত্রী হলে):</div>
+                <div class="checklist-body">
+                    <ul>
+                        <li><i class="fas fa-check"></i> নিকাহনামা / কাবিননামা মেইন কপি</li>
+                        <li><i class="fas fa-check"></i> ভ্যালিড পাসপোর্ট কপি</li>
+                        <li><i class="fas fa-check"></i> সাদা ব্যাকগ্রাউন্ড পাসপোর্ট সাইজ ছবি</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Box 3 -->
+            <div class="checklist-card">
+                <div class="checklist-header"><i class="fas fa-users"></i> ৩. বাচ্চা বা ফ্যামিলির অন্য কেউ হলে:</div>
+                <div class="checklist-body">
+                    <ul>
+                        <li><i class="fas fa-check"></i> ভ্যালিড পাসপোর্ট কপি</li>
+                        <li><i class="fas fa-check"></i> এনআইডি (NID) বা জন্ম নিবন্ধন কপি</li>
+                        <li><i class="fas fa-check"></i> সাদা ব্যাকগ্রাউন্ড পাসপোর্ট সাইজ ছবি</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 35px;">
+            <h4>যেসব দেশের ফ্যামিলি ভিজিট ও ডকুমেন্ট প্রসেসিং সেবা দেওয়া হয়:</h4>
+            <div class="countries-flex">
+                <span class="country-badge">🇸🇦 সৌদি আরব</span>
+                <span class="country-badge">🇶🇦 কাতার</span>
+                <span class="country-badge">🇴🇲 ওমান</span>
+                <span class="country-badge">🇦🇪 দুবাই (UAE)</span>
+                <span class="country-badge">🇰🇼 কুয়েত</span>
+                <span class="country-badge">🇧🇭 বাহরাইন</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-light">
+        <div class="section-title">
+            <h2>আজই যোগাযোগ করুন</h2>
+            <p>আপনার ডকুমেন্টের ছবি পাঠিয়ে ঘরে বসেই অনলাইনে অর্ডার করতে পারেন</p>
+        </div>
+
+        <div class="contact-grid">
+            <!-- Contact Details -->
+            <div class="contact-info-box">
+                <h3>Global Translation & Consultation</h3>
+                <p style="margin-bottom: 20px; font-size: 14px; color: #d1fae5;">Govt. Approval No. 035515 • Your Global Document Partner</p>
+                
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>অফিস ঠিকানা:</strong><br>
+                        জি-৬, শতাব্দী সেন্টার, ২৯২ ইনার সার্কুলার রোড,<br>
+                        ফকিরাপুল, মতিঝিল, ঢাকা-১০০০
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <strong>ফোন ও WhatsApp:</strong><br>
+                        01842-179027<br>
+                        01612-179027
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>ইমেইল:</strong><br>
+                        globaltranslation2026@gmail.com
+                    </div>
+                </div>
+            </div>
+
+            <!-- Direct WhatsApp Form -->
+            <div class="contact-form">
+                <h3 style="color: var(--primary-green); margin-bottom: 15px;">সরাসরি WhatsApp-এ সার্ভিস রিকোয়েস্ট পাঠান</h3>
+                <form onsubmit="sendToWhatsApp(event)">
+                    <div class="form-group">
+                        <label>আপনার নাম *</label>
+                        <input type="text" id="clientName" placeholder="আপনার পূর্ণ নাম লিখুন" required>
+                    </div>
+                    <div class="form-group">
+                        <label>মোবাইল নাম্বার *</label>
+                        <input type="tel" id="clientPhone" placeholder="01XXXXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>কোন সেবাটি প্রয়োজন? *</label>
+                        <select id="serviceType" required>
+                            <option value="ডকুমেন্ট অনুবাদ (Translation)">ডকুমেন্ট অনুবাদ (বাংলা / ইংরেজি / আরবি)</option>
+                            <option value="সৌদি জিয়ারাহ / ফ্যামিলি ভিজিট ফাইল">সৌদি জিয়ারাহ / ফ্যামিলি ভিজিট ফাইল</option>
+                            <option value="NOC (No Objection Certificate)">NOC (No Objection Certificate)</option>
+                            <option value="নোটারি ও অ্যাটেস্টেশন">নোটারি, মিনিস্ট্রি ও দূতাবাস অ্যাটেস্টেশন</option>
+                            <option value="স্টুডেন্ট ভিসা ফাইল প্রসেসিং">স্টুডেন্ট ভিসা ফাইল প্রসেসিং</option>
+                            <option value="অন্যান্য ডকুমেন্ট সাপোর্ট">অন্যান্য ডকুমেন্ট সাপোর্ট</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>বিস্তারিত তথ্য (যদি থাকে)</label>
+                        <textarea id="clientMsg" rows="3" placeholder="কী ধরনের ডকুমেন্ট বা কোন দেশের জন্য প্রয়োজন লিখুন..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-whatsapp" style="width: 100%; justify-content: center;">
+                        <i class="fab fa-whatsapp"></i> WhatsApp-এ পাঠান
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 <strong>Global Translation & Consultation</strong> | Govt. Approval No. 035515. সর্বস্বত্ব সংরক্ষিত।</p>
+        <p style="margin-top: 5px; font-size: 13px;">আপনার বিশ্বাস | আমাদের দায়িত্ব | সঠিক অনুবাদে গড়ি বিশ্বস্ত সম্পর্ক</p>
+    </footer>
+
+    <!-- Floating WhatsApp Icon -->
+    <a href="https://wa.me/8801842179027" target="_blank" class="floating-wa" title="WhatsApp-এ কথা বলুন">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        function toggleMenu() {
+            document.getElementById("nav-menu").classList.toggle("active");
+        }
+
+        function sendToWhatsApp(e) {
+            e.preventDefault();
+            const name = document.getElementById("clientName").value;
+            const phone = document.getElementById("clientPhone").value;
+            const service = document.getElementById("serviceType").value;
+            const msg = document.getElementById("clientMsg").value;
+
+            const whatsappNumber = "8801842179027";
+            const text = `আসসালামু আলাইকুম, আমি ওয়েবসাইট থেকে যোগাযোগ করছি:%0A%0A*নাম:* ${name}%0A*মোবাইল:* ${phone}%0A*প্রয়োজনীয় সেবা:* ${service}%0A*বিস্তারিত:* ${msg}`;
+
+            window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
+        }
+    </script>
+</body>
+</html>
